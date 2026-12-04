@@ -14,13 +14,14 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
 		<setting id="svydesign_object10">
 		</setting>
 		<setting id="outcome_var10">
 		</setting>
 		<setting id="grouping_var10">
 		</setting>
-		<caption id="frm_Options" />
+		<caption id="tab_Options" />
 		<setting id="ranktest_type">
 		</setting>
 		<caption id="frm_SbstOptn" />

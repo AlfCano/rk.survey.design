@@ -15,7 +15,7 @@ local({
     ),
     about = list(
       desc = "A plugin package to create and analyze complex survey designs using the 'survey' package.",
-      version = "0.8.3",
+      version = "0.8.4",
       url = "https://github.com/AlfCano/rk.survey.design",
       license = "GPL (>= 3)"
     )
@@ -62,7 +62,7 @@ local({
   generate_survey_input <- function(id_suffix) {
     list(
       selector = rk.XML.varselector(label = "Workspace objects", id.name = paste0("svydesign_selector", id_suffix)),
-      slot = rk.XML.varslot(label = "Survey design object", source = paste0("svydesign_selector", id_suffix), required = TRUE, id.name = paste0("svydesign_object", id_suffix), classes = "svydesign")
+      slot = rk.XML.varslot(label = "Survey design object", source = paste0("svydesign_selector", id_suffix), required = TRUE, id.name = paste0("svydesign_object", id_suffix), classes = c("survey.design", "svyrep.design"))
     )
   }
 
@@ -111,19 +111,22 @@ local({
       dataframe_selector,
       rk.XML.col(
         rk.XML.tabbook(tabs = list(
-            "Basic Design" = rk.XML.col(dataframe_object_slot, id_varslot, strata_varslot, weight_varslot, probs_varslot, fpc_varslot, rk.XML.cbox(label="Nest clusters within strata (nest=TRUE)", id.name="nest_cbox", value="1")),
+            "Basic Design" = rk.XML.col(dataframe_object_slot, id_varslot, strata_varslot, weight_varslot, probs_varslot, fpc_varslot, rk.XML.cbox(label="Nest clusters within strata (nest=TRUE)", id.name="nest_cbox", value="1"), rk.XML.stretch()),
             "Advanced Options" = rk.XML.col(
               rk.XML.cbox(label="Adjust for lonely PSUs globally (survey.lonely.psu = 'adjust')", id.name="main_lonely_psu_cbox", value="1"),
               rk.XML.cbox(label="Check nesting of clusters in strata (check.strata=TRUE)", id.name="check_strata_cbox", value="1"),
               rk.XML.input(label = "PPS method (e.g., 'brewer') or object", id.name = "pps_input"),
               rk.XML.dropdown(label="PPS variance estimator", options=list("Horvitz-Thompson (default)"=list(val=""), "Yates-Grundy"=list(val="YG")), id.name="variance_pps"),
               rk.XML.input(label = "Calibration formula (e.g., ~var1+var2)", id.name = "calibrate_formula_input"),
-              rk.XML.frame(rk.XML.input(label = "Database type (e.g., 'SQLite')", id.name = "dbtype_input"), rk.XML.input(label = "Database name (e.g., 'survey.db')", id.name = "dbname_input"), label = "Database Options (optional)"))
-        )),
-        save_survey_object
+              rk.XML.frame(rk.XML.input(label = "Database type (e.g., 'SQLite')", id.name = "dbtype_input"), rk.XML.input(label = "Database name (e.g., 'survey.db')", id.name = "dbname_input"), label = "Database Options (optional)"),
+              rk.XML.stretch()
+            ),
+            "Output" = rk.XML.col(save_survey_object, rk.XML.stretch())
+        ))
       )
     )
   )
+
 
   js_calc_main <- paste(js_helpers, '
     if(getValue("main_lonely_psu_cbox") == "1"){
@@ -286,7 +289,14 @@ local({
   attr(predictor_vars_slot, "source_property") <- "variables"
 
   glm_component <- rk.plugin.component("Survey GLM",
-    xml=list(dialog=rk.XML.dialog(label="Survey GLM", child=rk.XML.row(survey_inputs5$selector, rk.XML.col(survey_inputs5$slot, response_var_slot, predictor_vars_slot, rk.XML.cbox(label="Use quasibinomial family", value="1", id.name="quasibinomial_cbox"), generate_subset_frame(5), generate_lonely_psu_cbox(5), rk.XML.saveobj(label="Save result as", initial="svyglm_result", chk=TRUE, id.name="save_glm")))), logic=generate_logic_script(5)),
+   xml=list(dialog=rk.XML.dialog(label="Survey GLM", child=rk.XML.row(
+      survey_inputs5$selector,
+      rk.XML.col(rk.XML.tabbook(tabs=list(
+        "Data" = rk.XML.col(survey_inputs5$slot, response_var_slot, predictor_vars_slot, rk.XML.stretch()),
+        "Options" = rk.XML.col(rk.XML.cbox(label="Use quasibinomial family", value="1", id.name="quasibinomial_cbox"), generate_subset_frame(5), generate_lonely_psu_cbox(5), rk.XML.stretch()),
+        "Output" = rk.XML.col(rk.XML.saveobj(label="Save result as", initial="svyglm_result", chk=TRUE, id.name="save_glm"), rk.XML.stretch())
+      )))
+    )), logic=generate_logic_script(5)),
     js=list(require="survey", calculate=paste(js_helpers, 'var f=preprocessSurveyOptions("lonely_psu_cbox5","subset_cbox5","subset_input5",getValue("svydesign_object5"));var r=getColumnName(getValue("response_var"));var p=getValue("predictor_vars").split(/\\n/).filter(function(n){return n!=""});var b=r+" ~ "+p.map(getColumnName).join(" + ");var q=getValue("quasibinomial_cbox")=="1"? ", family=quasibinomial()":"";echo("svyglm_result <- svyglm("+b+", "+f+q+")\\n");'), printout='echo("rk.print(summary(svyglm_result))\\n");', results.header="Survey GLM Results"),
     hierarchy=list("Survey"))
 
@@ -344,7 +354,13 @@ local({
   '
 
   ttest_component <- rk.plugin.component("Survey  T-Test",
-    xml=list(dialog=rk.XML.dialog(label="Survey T-Test", child=rk.XML.row(survey_inputs9$selector, rk.XML.col(survey_inputs9$slot, outcome_var_slot9, grouping_var_slot9), rk.XML.col(rk.XML.frame(generate_subset_frame(9), generate_lonely_psu_cbox(9), rk.XML.saveobj(label="Save result as", initial="data.bound", chk=TRUE, id.name="save_ttest"), label="Options")))), logic=generate_logic_script(9)),
+    xml=list(dialog=rk.XML.dialog(label="Survey T-Test", child=rk.XML.row(
+      survey_inputs9$selector,
+      rk.XML.col(rk.XML.tabbook(tabs=list(
+        "Data" = rk.XML.col(survey_inputs9$slot, outcome_var_slot9, grouping_var_slot9, rk.XML.stretch()),
+        "Options" = rk.XML.col(generate_subset_frame(9), generate_lonely_psu_cbox(9), rk.XML.saveobj(label="Save result as", initial="data.bound", chk=TRUE, id.name="save_ttest"), rk.XML.stretch())
+      )))
+    )), logic=generate_logic_script(9)),
     js=list(require="survey", results.header="Parametric Survey Test (t-test)", calculate=js_calc_ttest, printout=js_print_ttest),
     hierarchy=list("Survey"))
 
@@ -373,7 +389,13 @@ local({
   '
 
   ranktest_component <- rk.plugin.component("Non-Parametric Survey Tests",
-    xml=list(dialog=rk.XML.dialog(label="Survey Rank Tests", child=rk.XML.row(survey_inputs10$selector, rk.XML.col(survey_inputs10$slot, outcome_var_slot10, grouping_var_slot10), rk.XML.col(rk.XML.frame(rk.XML.dropdown(label="Test type", options=list("Wilcoxon-Mann-Whitney"=list(val="wilcoxon", chk=TRUE), "Kruskal-Wallis"=list(val="KruskalWallis"), "Median"=list(val="median")), id.name="ranktest_type"), generate_subset_frame(10), generate_lonely_psu_cbox(10), rk.XML.saveobj(label="Save result as", initial="data.bound", chk=TRUE, id.name="save_ranktest"), label="Options")))), logic=generate_logic_script(10)),
+    xml=list(dialog=rk.XML.dialog(label="Survey Rank Tests", child=rk.XML.row(
+      survey_inputs10$selector,
+      rk.XML.col(rk.XML.tabbook(tabs=list(
+        "Data" = rk.XML.col(survey_inputs10$slot, outcome_var_slot10, grouping_var_slot10, rk.XML.stretch()),
+        "Options" = rk.XML.col(rk.XML.dropdown(label="Test type", options=list("Wilcoxon-Mann-Whitney"=list(val="wilcoxon", chk=TRUE), "Kruskal-Wallis"=list(val="KruskalWallis"), "Median"=list(val="median")), id.name="ranktest_type"), generate_subset_frame(10), generate_lonely_psu_cbox(10), rk.XML.saveobj(label="Save result as", initial="data.bound", chk=TRUE, id.name="save_ranktest"), rk.XML.stretch())
+      )))
+    )), logic=generate_logic_script(10)),
     js=list(require="survey", results.header="Non-Parametric Survey Rank Test", calculate=js_calc_ranktest, printout=js_print_ranktest),
     hierarchy=list("Survey"))
 
@@ -388,7 +410,7 @@ local({
   )
 
   logic_main <- rk.XML.logic(
-    rk.XML.connect(governor = "dataframe_object.available", client = "dataframe_selector.root")
+    rk.XML.connect(governor = dataframe_object_slot, get = "available", client = dataframe_selector, set = "root")
   )
 
   rk.plugin.skeleton(

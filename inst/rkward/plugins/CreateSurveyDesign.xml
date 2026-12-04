@@ -11,7 +11,7 @@
 		</dependencies>
 	-->
 	<logic>
-		<connect governor="dataframe_object.available.state" client="dataframe_selector.root.enabled" />
+		<connect governor="dataframe_object.available" client="dataframe_selector.root" />
 	</logic>
 	<dialog label="Create Complex Survey Design">
 		<row id="row_vSBDBDSIDC">
@@ -27,6 +27,7 @@
 							<varslot id="probs_var" label="Sampling probabilities (optional)" source="dataframe_selector" />
 							<varslot id="fpc_var" label="Finite Population Correction (optional)" source="dataframe_selector" />
 							<checkbox id="nest_cbox" label="Nest clusters within strata (nest=TRUE)" value="1" />
+							<stretch />
 						</column>
 					</tab>
 					<tab label="Advanced Options" id="tab_AdvncdOp">
@@ -43,10 +44,16 @@
 								<input label="Database type (e.g., 'SQLite')" id="dbtype_input" />
 								<input label="Database name (e.g., 'survey.db')" id="dbname_input" />
 							</frame>
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_svbjctlblS">
+							<saveobject label="Save survey design object as" checkable="true" checked="true" initial="survey.design" id="save_survey" />
+							<stretch />
 						</column>
 					</tab>
 				</tabbook>
-				<saveobject label="Save survey design object as" checkable="true" checked="true" initial="survey.design" id="save_survey" />
 			</column>
 		</row>
 	</dialog>

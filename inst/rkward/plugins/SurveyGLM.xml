@@ -24,19 +24,36 @@
 		</script>
 	</logic>
 	<dialog label="Survey GLM">
-		<row id="row_v5W5S5R5P5">
+		<row id="row_v5WDD5S5R5">
 			<varselector id="svydesign_selector5" label="Workspace objects" />
-			<column id="clm_v5S5R5P5U1">
-				<varslot id="svydesign_object5" label="Survey design object" source="svydesign_selector5" classes="svydesign" required="true" />
-				<varslot id="response_var" label="Response variable" source="svydesign_selector5" required="true" />
-				<varslot id="predictor_vars" label="Predictor variables" source="svydesign_selector5" required="true" multi="true" />
-				<checkbox id="quasibinomial_cbox" label="Use quasibinomial family" value="1" />
-				<frame label="Subset Option" id="frm_SbstOptn">
-					<checkbox id="subset_cbox5" label="Subset the survey design" value="1" />
-					<input label="Subset expression" id="subset_input5" />
-				</frame>
-				<checkbox id="lonely_psu_cbox5" label="Adjust for lonely PSUs (single-cluster strata)" value="1" />
-				<saveobject label="Save result as" checkable="true" checked="true" initial="svyglm_result" id="save_glm" />
+			<column id="clm_tDD5S5R5P5">
+				<tabbook>
+					<tab label="Data" id="tab_Data">
+						<column id="clm_vrs5S5R5P5">
+							<varslot id="svydesign_object5" label="Survey design object" source="svydesign_selector5" classes="survey.design svyrep.design" required="true" />
+							<varslot id="response_var" label="Response variable" source="svydesign_selector5" required="true" />
+							<varslot id="predictor_vars" label="Predictor variables" source="svydesign_selector5" required="true" multi="true" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Options" id="tab_Options">
+						<column id="clm_cU1SOSO5S1">
+							<checkbox id="quasibinomial_cbox" label="Use quasibinomial family" value="1" />
+							<frame label="Subset Option" id="frm_SbstOptn">
+								<checkbox id="subset_cbox5" label="Subset the survey design" value="1" />
+								<input label="Subset expression" id="subset_input5" />
+							</frame>
+							<checkbox id="lonely_psu_cbox5" label="Adjust for lonely PSUs (single-cluster strata)" value="1" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_svbjctlblS">
+							<saveobject label="Save result as" checkable="true" checked="true" initial="svyglm_result" id="save_glm" />
+							<stretch />
+						</column>
+					</tab>
+				</tabbook>
 			</column>
 		</row>
 	</dialog>

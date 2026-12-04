@@ -48,6 +48,7 @@
 		</setting>
 		<setting id="dbname_input">
 		</setting>
+		<caption id="tab_Output" />
 		<setting id="save_survey">
 		</setting>
 	</settings>

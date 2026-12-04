@@ -14,12 +14,14 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
 		<setting id="svydesign_object5">
 		</setting>
 		<setting id="response_var">
 		</setting>
 		<setting id="predictor_vars">
 		</setting>
+		<caption id="tab_Options" />
 		<setting id="quasibinomial_cbox">
 		</setting>
 		<caption id="frm_SbstOptn" />
@@ -29,6 +31,7 @@
 		</setting>
 		<setting id="lonely_psu_cbox5">
 		</setting>
+		<caption id="tab_Output" />
 		<setting id="save_glm">
 		</setting>
 	</settings>

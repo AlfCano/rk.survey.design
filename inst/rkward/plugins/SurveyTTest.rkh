@@ -14,13 +14,14 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
 		<setting id="svydesign_object9">
 		</setting>
 		<setting id="outcome_var9">
 		</setting>
 		<setting id="grouping_var9">
 		</setting>
-		<caption id="frm_Options" />
+		<caption id="tab_Options" />
 		<caption id="frm_SbstOptn" />
 		<setting id="subset_cbox9">
 		</setting>

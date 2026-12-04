@@ -1,41 +1,13 @@
 # rk.survey.design: Survey Analysis Tools for RKWard
 
-![Version](https://img.shields.io/badge/Version-0.8.3-blue.svg)
+![Version](https://img.shields.io/badge/Version-0.8.4-blue.svg)
 ![License](https://img.shields.io/badge/License-GPL--3-green.svg)
 ![R Version](https://img.shields.io/badge/R-%3E%3D%203.0.0-lightgrey.svg)
 [![R Linter](https://github.com/AlfCano/rk.survey.design/actions/workflows/lintr.yml/badge.svg)](https://github.com/AlfCano/rk.survey.design/actions/workflows/lintr.yml)
 
 This package provides a suite of RKWard plugins that create a graphical user interface for the powerful `survey` R package. It is designed to simplify the workflow for complex survey analysis by providing dialogs for creating survey design objects and performing a wide range of common statistical analyses.
 
-## What's New in Version 0.8.3
-
-**🎯 Smart Variable Selector (Auto-Focus UI)**
-
-* **Context-Aware Workspace:** The entire plugin suite now features advanced dynamic GUI logic. The moment you drag and drop a `data.frame` or a complex `survey.design` object into the main input slot, the left-hand variable selector instantly hides the rest of your global environment and focuses **exclusively on the columns inside your dataset or survey**.
-* **Zero-Click Navigation:** For all analytical components (Means, GLMs, T-Tests, etc.), the plugin automatically targets the internal `$variables` data frame of the `survey.design` object. Researchers no longer need to manually expand complex lists or scroll through hundreds of unrelated workspace objects, drastically speeding up the analytical workflow.
-
-## What's New in Version 0.8.2
-
-This version focuses on accessibility and internationalization. The entire plugin suite has been fully localized.
-
-*   **Multilingual Support:** The interface is now available in:
-    *   🇺🇸 English (Default)
-    *   🇪🇸 Spanish (`es`)
-    *   🇫🇷 French (`fr`)
-    *   🇩🇪 German (`de`)
-    *   🇧🇷 Portuguese (Brazil) (`pt_BR`)
-
-## What's New in Version 0.8.1
-
-This version expands the analytical capabilities of the package by introducing two new plugins for common statistical tests, adapted for complex survey designs.
-
-*   **New Plugin: Survey T-Test:**
-    *   A new plugin has been added to perform survey-weighted t-tests using `survey::svyttest()`.
-    *   This allows for comparing the means of an outcome variable between two groups defined by a grouping variable, while accounting for the survey design.
-
-*   **New Plugin: Non-Parametric Survey Tests:**
-    *   This versatile plugin uses `survey::svyranktest()` to perform several design-based non-parametric tests.
-    *   It supports the **Wilcoxon Rank Sum (Mann-Whitney U) test**, the **Kruskal-Wallis test** (for more than two groups), and the **Median test** through a simple dropdown menu.
+---
 
 ## Features / Included Plugins
 
@@ -84,6 +56,50 @@ This package installs a new top-level menu in RKWard: **Survey**, which contains
 
 *   **Subset Survey Object:**
     *   Filters a design based on a logical condition to create a new, smaller `svydesign` object, preserving variable metadata.
+
+---
+
+## 🚀 What's New in Version 0.8.4
+
+*   **Compact Tabbed Dialogs (`rk.XML.tabbook`):** Redesigned wide and tall plugin interfaces for cleaner usability on smaller screens:
+    *   *Survey T-Test* and *Non-Parametric Survey Tests*: Reorganized from wide 3-column layouts into compact `Data` and `Options` tabs.
+    *   *Survey GLM*: Structured into `Data`, `Options`, and `Output` tabs.
+    *   *Create Complex Survey Design*: Moved the save object control into a dedicated `Output` tab alongside `Basic Design` and `Advanced Options`.
+*   **Auto-Focus Fix in Main Dialog:** Fixed `rk.XML.connect()` in *Create Complex Survey Design* (`get = "available"`, `set = "root"`), ensuring the variable selector automatically filters to the columns of the chosen `data.frame`.
+*   **Exact Survey Class Validation:** Corrected the `varslot` class filter across all analysis components from `"svydesign"` to `c("survey.design", "svyrep.design")`, accurately validating both standard and replicate-weight survey objects.
+
+## What's New in Version 0.8.3
+
+**🎯 Smart Variable Selector (Auto-Focus UI)**
+
+* **Context-Aware Workspace:** The entire plugin suite now features advanced dynamic GUI logic. The moment you drag and drop a `data.frame` or a complex `survey.design` object into the main input slot, the left-hand variable selector instantly hides the rest of your global environment and focuses **exclusively on the columns inside your dataset or survey**.
+* **Zero-Click Navigation:** For all analytical components (Means, GLMs, T-Tests, etc.), the plugin automatically targets the internal `$variables` data frame of the `survey.design` object. Researchers no longer need to manually expand complex lists or scroll through hundreds of unrelated workspace objects, drastically speeding up the analytical workflow.
+
+## What's New in Version 0.8.2
+
+This version focuses on accessibility and internationalization. The entire plugin suite has been fully localized.
+
+*   **Multilingual Support:** The interface is now available in:
+    *   🇺🇸 English (Default)
+    *   🇪🇸 Spanish (`es`)
+    *   🇫🇷 French (`fr`)
+    *   🇩🇪 German (`de`)
+    *   🇧🇷 Portuguese (Brazil) (`pt_BR`)
+
+## What's New in Version 0.8.1
+
+This version expands the analytical capabilities of the package by introducing two new plugins for common statistical tests, adapted for complex survey designs.
+
+*   **New Plugin: Survey T-Test:**
+    *   A new plugin has been added to perform survey-weighted t-tests using `survey::svyttest()`.
+    *   This allows for comparing the means of an outcome variable between two groups defined by a grouping variable, while accounting for the survey design.
+
+*   **New Plugin: Non-Parametric Survey Tests:**
+    *   This versatile plugin uses `survey::svyranktest()` to perform several design-based non-parametric tests.
+    *   It supports the **Wilcoxon Rank Sum (Mann-Whitney U) test**, the **Kruskal-Wallis test** (for more than two groups), and the **Median test** through a simple dropdown menu.
+
+---    
+    
 
 ## Requirements
 

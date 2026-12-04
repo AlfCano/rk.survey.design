@@ -30,7 +30,7 @@
 				<tabbook>
 					<tab label="Data" id="tab_Data">
 						<column id="clm_v2S22A2G2F">
-							<varslot id="svydesign_object2" label="Survey design object" source="svydesign_selector2" classes="svydesign" required="true" />
+							<varslot id="svydesign_object2" label="Survey design object" source="svydesign_selector2" classes="survey.design svyrep.design" required="true" />
 							<varslot id="analysis_vars2" label="Analysis variables" source="svydesign_selector2" required="true" multi="true" />
 							<varslot id="by_vars" label="Grouping variables (by)" source="svydesign_selector2" required="true" multi="true" />
 							<dropdown id="by_func" label="Function (FUN)">
